@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Javascript counter</title>
+    <style>
+        *{
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            background-color: green;
+        }
+        button{
+            color: white;
+            background-color: green;
+            font-size: 17px;
+            font-weight: 400;
+            border-radius: 5px;
+            border: 2px solid green;
+            height: 35px;
+            padding: 0px 10px 0px 10px;
+        }
+        #display-text{
+            font-size: 30px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+        .card{
+            background-color: white;
+            height: 200px;
+            width: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+   <div class="card">
+    <div>
+    <div id="display-text">0</div>
+    <button id="add-btn" onclick="add()">+</button>
+    <button id="subtract-btn" onclick="subtract()">-</button>
+    <button id="reset-btn" onclick="reset()">Reset</button>
+    <button id="save-btn" onclick="save()">Save</button>
+    </div>
+   </div>
+</body>
+<script>
+    let addButton = document.getElementById("add-btn");
+    let subtractButton = document.getElementById("subtract-btn");
+    let resetButton = document.getElementById("reset-btn");
+    let saveButton = document.getElementById("save-btn");
+    let displayText = document.getElementById("display-text");
+    let count = 0;
+    function add(){
+        count++;
+        displayText.innerText = count;
+    }
+    function subtract(){
+        count--;
+        displayText.innerText = count;
+    }
+    function reset(){
+        count = 0;
+        displayText.innerText = count;
+    }
+    function save(){
+        localStorage.setItem("counter value",count)
+    }
+</script>
+</html>
