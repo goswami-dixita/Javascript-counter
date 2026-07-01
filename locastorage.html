@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local storage</title>
+    <style>
+        body{
+            display: flex;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .form-card{
+            background-color: #F1EFFD;
+            border-radius: 20px;
+            padding: 20px 30px 20px 20px;
+            width: 400px;
+        }
+        .input-ui{
+            height: 35px;
+            border: 1px solid #d2ced7;
+            background-color: white;
+            border-radius: 7px;
+            margin-top: 10px;
+            width: 100%;
+            padding-left: 10px;
+        }
+        .label-ui{
+            margin-top: 10px;
+            display: inline-block;
+            font-weight: 500;
+            color: rgb(28, 28, 28);
+        }
+        #submitbtn{
+            background: linear-gradient(to right, #4F6EF7, #8A3FFC);
+            border: none;
+            height: 35px;
+            color: white;
+            text-transform: capitalize;
+            font-weight: 500;
+            font-size: 17px;
+            width: 100%;
+            padding: 0px 15px 0px 15px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+        .heading1{
+            color: rgb(28, 28, 28);
+            font-weight: 600;
+            text-align: center;
+            font-style: 30px;
+        }
+        .para1{
+            color: rgb(52, 52, 52);
+            text-align: center;
+            margin-top: -10px;
+        }
+    </style>
+</head>
+<body>
+   <div class="form-card">
+    <h1 class="heading1">Create your account</h1>
+    <p class="para1">Fill your details to get started</p>
+     <form>
+        <label class="label-ui">Full Name</label> <br>
+        <input type="text" id="nameInput" class="input-ui"> <br> 
+        <label class="label-ui">Email Address</label> <br>
+        <input type="email" id="emailInput" class="input-ui"> <br>
+        <button id="submitbtn">Register</button>
+    </form>
+    <div id="displayText"></div>
+   </div>
+</body>
+<script>
+    let display = document.getElementById("displayText");
+   let submitBtn = document.getElementById("submitbtn");
+   submitBtn.addEventListener("click", () => {
+     let userName = document.getElementById("nameInput").value;
+    let userEmail = document.getElementById("emailInput").value;
+    localStorage.setItem("User name", userName);
+    localStorage.setItem("User email", userEmail);
+   })
+   let getName = localStorage.getItem("User name");
+    let getEmail = localStorage.getItem("User email");
+    display.innerHTML = `
+    <p>User name is: ${getName} </p>
+    <p>User email id is: ${getEmail} </p>
+    `
+    
+</script>
+</html>
